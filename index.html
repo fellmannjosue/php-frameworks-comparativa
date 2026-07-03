@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Frameworks PHP · Comparativa</title>
+<style>
+:root{--bg:#0d0f14;--panel:#161a22;--line:#252a35;--text:#e8ecf3;--muted:#94a0b4;--accent:#7c8cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:radial-gradient(1100px 600px at 50% -10%,#20264a 0%,transparent 55%),var(--bg);color:var(--text);line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding:3rem 1.25rem 4rem}
+.hero{text-align:center;margin-bottom:2.5rem}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);border:1px solid #303a6b;background:#161b33;padding:.3rem .8rem;border-radius:999px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:1rem 0 .5rem;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto}
+h2{font-size:1.4rem;margin:2.8rem 0 1.2rem}
+.tblwrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:.8rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#12151d;color:var(--muted);text-transform:uppercase;font-size:.7rem;letter-spacing:.05em}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.5rem;vertical-align:middle}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;margin-top:1.2rem}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.3rem;
+  text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s;border-top:3px solid var(--c)}
+.card:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 16px 36px -18px #000}
+.card h3{margin:.1rem 0 .4rem;font-size:1.15rem}
+.card .type{font-size:.75rem;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.card p{color:var(--muted);font-size:.88rem;margin:.5rem 0 .8rem}
+.card .go{color:var(--c);font-size:.85rem;font-weight:600}
+.badge{font-size:.68rem;padding:.12rem .5rem;border-radius:6px;border:1px solid var(--line);color:var(--muted)}
+footer{margin-top:3rem;text-align:center;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="eyebrow">Serie de 9 portales · PHP</span>
+    <h1>9 Frameworks PHP comparados</h1>
+    <p>Cada framework tiene su propio portal "Hola Mundo" con 5 funciones demostradas.
+       Aquí está el cuadro comparativo central y el acceso a los 9 repositorios.</p>
+  </div>
+
+  <h2>📊 Cuadro comparativo</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>Framework</th><th>Tipo / enfoque</th><th>Complejidad</th><th>Uso actual</th><th>Ideal para</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <h2>🚀 Los 9 portales</h2>
+  <div class="grid" id="cards"></div>
+
+  <footer>
+    Serie creada para comparar los frameworks PHP · Repos en
+    <a href="https://github.com/fellmannjosue" style="color:var(--accent)">github.com/fellmannjosue</a>
+  </footer>
+</div>
+
+<script>
+const DATA = [
+  {name:'Symfony',    repo:'php-symfony',    c:'#16BDCA', type:'Demo ligera',   tipo:'Enterprise, modular',       cx:'Alta',               uso:'Alto (corporativo)', ideal:'Proyectos grandes'},
+  {name:'Laravel',    repo:'php-laravel',    c:'#FF2D20', type:'Demo ligera',   tipo:'Full-stack, todo incluido', cx:'Media-alta',         uso:'Muy alto (#1)',      ideal:'Apps modernas'},
+  {name:'Laminas',    repo:'php-laminas',    c:'#FF7A45', type:'Demo ligera',   tipo:'Modular corporativo',       cx:'Alta',               uso:'Bajo (en declive)',  ideal:'Legacy empresarial'},
+  {name:'Yii2',       repo:'php-yii2',       c:'#4CA64C', type:'Framework real',tipo:'Full-stack + Gii',          cx:'Media',              uso:'Medio (regional)',   ideal:'Apps rápidas'},
+  {name:'CakePHP',    repo:'php-cakephp',    c:'#D33C44', type:'Framework real',tipo:'Convención sobre config.',  cx:'Media',              uso:'Modesto/estable',    ideal:'CRUD clásico'},
+  {name:'Phalcon',    repo:'php-phalcon',    c:'#77C043', type:'Demo ligera',   tipo:'Extensión C, rapidísimo',   cx:'Media-alta (setup)', uso:'Nicho',              ideal:'Rendimiento extremo'},
+  {name:'CodeIgniter',repo:'php-codeigniter',c:'#EE4323', type:'Framework real',tipo:'Ligero, poca magia',        cx:'Baja',               uso:'Medio (bajando)',    ideal:'Proyectos pequeños'},
+  {name:'Slim',       repo:'php-slim',       c:'#3FA9F5', type:'Framework real',tipo:'Micro-framework',           cx:'Baja',               uso:'Nicho (por diseño)', ideal:'APIs pequeñas'},
+  {name:'Lumen',      repo:'php-lumen',      c:'#F0821E', type:'Framework real',tipo:'Micro-Laravel',             cx:'Baja',               uso:'En declive',         ideal:'Microservicios (obsoleto)'},
+];
+const GH = 'https://github.com/fellmannjosue/';
+document.getElementById('tbody').innerHTML = DATA.map(d =>
+  `<tr><td><span class="dot" style="background:${d.c}"></span>${d.name}</td>
+   <td>${d.tipo}</td><td>${d.cx}</td><td>${d.uso}</td><td>${d.ideal}</td></tr>`).join('');
+document.getElementById('cards').innerHTML = DATA.map(d =>
+  `<a class="card" style="--c:${d.c}" href="${GH}${d.repo}" target="_blank" rel="noopener">
+     <span class="type">${d.type}</span>
+     <h3>${d.name}</h3>
+     <p>${d.tipo} · ${d.ideal}</p>
+     <span class="badge">Complejidad: ${d.cx}</span>
+     <div class="go" style="margin-top:.8rem">Ver repositorio →</div>
+   </a>`).join('');
+</script>
+</body>
+</html>
